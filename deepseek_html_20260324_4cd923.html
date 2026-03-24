@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Gestão de Spools - Fabricação e Inspeção</title>
+    <style>
+        /* Adicione um estilo para PWA */
+        @media (display-mode: standalone) {
+            body {
+                padding-top: env(safe-area-inset-top);
+            }
+        }
+        
+        /* Estilos para instalação do app */
+        .install-banner {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            cursor: pointer;
+            display: none;
+        }
+        
+        .install-banner.show {
+            display: block;
+        }
+        
+        @media (max-width: 768px) {
+            .install-banner {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Adicione um banner de instalação para celular -->
+        <div id="installBanner" class="install-banner" style="display: none;">
+            📱 Toque aqui para instalar este app na tela inicial do seu celular
+        </div>
+        
+        <!-- O resto do seu app continua igual -->
+        <h1>📦 Controle de Spools</h1>
+        <div class="subtitle">Fabricação e Inspeção de Spools</div>
+        
+        <!-- ... todo o resto do seu código HTML permanece igual ... -->
+    </div>
+    
+    <script>
+        // Código para permitir instalação como app no celular
+        let deferredPrompt;
+        
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            const installBanner = document.getElementById('installBanner');
+            if (installBanner) {
+                installBanner.style.display = 'block';
+                installBanner.addEventListener('click', () => {
+                    installBanner.style.display = 'none';
+                    deferredPrompt.prompt();
+                    deferredPrompt.userChoice.then((choiceResult) => {
+                        if (choiceResult.outcome === 'accepted') {
+                            console.log('Usuário aceitou instalar o app');
+                        }
+                        deferredPrompt = null;
+                    });
+                });
+            }
+        });
+        
+        // O resto do seu JavaScript permanece igual
+        // ... todo o código JS que você já tinha ...
+    </script>
+</body>
+</html>
